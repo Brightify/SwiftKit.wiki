@@ -63,7 +63,7 @@ public class B {
 To clean listeners from the Event simply use `action.clearListeners()`
 
 ##Using Events with UIControl
-You can use Events in every class that extends UIControl using fields named according to actions available in standard selectors, for example `valueChanged` or `touchUpInside`. These fields are of type `Event<UIControl, UIEvent>`
+You can use Events in every class that extends UIControl using fields named according to actions available in standard selectors, for example `valueChanged` or `touchUpInside`. These fields are of type `Event<UIControl, UIEvent>`.
 
 For example to add listener to `UIButton` you can use:
 ```
