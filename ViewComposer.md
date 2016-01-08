@@ -45,13 +45,43 @@ print(lazyExample.imageView.superview == lazyExample.parentView) // true
 print(lazyExample.parentView.subviews.count) // 1
 ```
 
-Addition to a superview can be also done using the `ViewComposer` class:
+Both of the operators have an alternative that use the `ViewComposer` class.
+
+The alternative for the `=>` operator is the `compose(_:)` method:
 
 ```swift
-let parentView = UIView()
+let parentView: UIView = .init()
 
 // Instantiates UIButton and adds it into the parent view
 let button: UIButton = ViewComposer.compose(UIButton).addInto(parentView)
+
+print(button.superview == parentView) // true
+print(parentView.subviews.count) // 1
 ```
 
-**More features will be added to ViewComposer soon**
+And for the `>>` operator it is the `configure(_:)` method:
+
+```swift
+class LazyExampleWithComposer {
+    let parentView: UIView = .init()
+    lazy var imageView: UIImageView = .init()
+    
+    func doSomeStuff() {
+        imageView.image = UIImage()
+    }
+    
+    func addSubviews() {
+        ViewComposer.configure(imageView).addInto(parentView)        
+    }
+}
+
+let lazyExample: LazyExampleWithComposer = .init()
+
+lazyExample.doSomeStuff() // this does not cause the error, because the imageView gets instantiated
+lazyExample.addSubviews()
+
+print(lazyExample.imageView.superview == lazyExample.parentView) // true
+print(lazyExample.parentView.subviews.count) // 1
+```
+
+It is **highly recommended** to use the `>>` operator in combination with `lazy var` subviews in the controllers and with `let` subviews in the classes that extend `UIView`.
