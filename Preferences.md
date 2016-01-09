@@ -1,29 +1,37 @@
 #Preferences
-Preferences were implemented to achieve much better and easier access to `NSUserDefaults`.
+Preferences were implemented to achieve much easier access to `NSUserDefaults` with the possibility to add a listener that will fire on Preference's value changed.
 
-To use a simple Preference containing a String simply do this:
+Create a String Preference using the initializer (the `defaultValue` parameter is not required):
 ```swift
-// Create the Preference
-let preference = StringPreference(key: "myStringKey", defaultValue: "Shiny new String")
+let preference = StringPreference(key: "stringKey", defaultValue: "Shiny new String")
+let defaultPreference = StringPreference(key: "defaultPref") // defaultValue == ""
+```
 
-// To access the value of the Preference
-let value = preference.value
-preference.value = "New shinier String"
+The Preference is not written into `NSUserDefaults` database until you assign something to its `value` property:
+
+```swift
+let preference = StringPreference(key: "stringKey", defaultValue: "Shiny new String")
+preference.value = "New shinier String" // the Preference is now stored in the NSUserDefaults database
 
 // To check if the Preference of the type exists
 print(preference.exists)
+```
 
-// There is even a possibility to add a listener that will be fired when the
-// Preference changes
+To add a listener to the Property, use the [Event](https://github.com/SwiftKit/SwiftKit/wiki/Events) API:
+
+```swift
 preference.onValueChange += { [unowned self] _ in
     print("Preference value changed")
 }
+```
 
-// To delete the Preference
+The Property can be also deleted:
+
+```swift
 preference.delete()
 ```
 
-There are many types of Preferences pre-prepared and ready to use while the usage is still the same:
+##Types of Preferences:
 
 1. IntPreference
 2. BoolPreference
