@@ -33,10 +33,12 @@ preference.delete()
 
 ##Types of Preferences:
 
-1. IntPreference
-2. BoolPreference
-3. FloatPreference
-4. DoublePreference
-5. ArrayPreference
-6. OptionalPreference
-7. StringPreference
+| Class | defaultValue |
+| ----- | ------------ |
+| IntPreference | 0 |
+| BoolPreference | false |
+| FloatPreference | 0 |
+| DoublePreference | 0 |
+| ArrayPreference | [] |
+| OptionalPreference | nil |
+| StringPreference | "" |
