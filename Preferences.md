@@ -43,4 +43,3 @@ preference.delete()
 | OptionalPreference | nil |
 | StringPreference | "" |
 | DictionaryPreference | WIP |
-| RawRepresentablePreference | WIP |
