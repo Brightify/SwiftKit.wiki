@@ -4,7 +4,7 @@ Events module is designed to provide easy to use closure based listeners for cus
 **When using closures you need to use `[unowned self]` to avoid memory leaks because of strong references**
 
 ## Custom classes
-Whedn defining Events in custom classes, first there is created a constant field action of type Event, where the first generic parameter is the class and the second is type of the data passed through the Event. Then in another class a closure is registered to the `action` using operator `+=` or using `registerClosure`. The code in the closure is called when `fire` is called.
+When defining Events in custom classes, first there is created a constant field action of type Event, where the first generic parameter is the class and the second is type of the data passed through the Event. Then in another class a closure is registered to the `action` using operator `+=` or using `registerClosure`. The code in the closure is called when `fire` is called.
 ```swift
 import SwitKit
 public class A {
